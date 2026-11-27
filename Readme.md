@@ -1,5 +1,20 @@
 # Dolphin - A GameCube and Wii Emulator
 
+> **Android controller auto-mapping fork**
+>
+> This fork adds default mappings for common physical Android gamepads to Dolphin's
+> GameCube controller, Wii Remote, Wii Classic Controller, and Nunchuk input controls.
+> The mappings are defaults only: Dolphin's normal manual controller configuration
+> remains available for unusual layouts or controllers.
+>
+> Physical gamepad buttons and sticks are mapped separately from motion input.
+> Wii Remote motion continues to use Dolphin's existing Android sensor input support;
+> a regular gamepad does not gain accelerometer or gyroscope hardware from these mappings.
+>
+> These defaults target common Android gamepad button and axis names. Controller layouts
+> vary by manufacturer and Android driver, so some devices may still need manual adjustment.
+
+
 [Homepage](https://dolphin-emu.org/) | [Project Site](https://github.com/dolphin-emu/dolphin) | [Buildbot](https://dolphin.ci/) | [Forums](https://forums.dolphin-emu.org/) | [Wiki](https://wiki.dolphin-emu.org/) | [GitHub Wiki](https://github.com/dolphin-emu/dolphin/wiki) | [Issue Tracker](https://bugs.dolphin-emu.org/projects/emulator/issues) | [Coding Style](https://github.com/dolphin-emu/dolphin/blob/master/Contributing.md) | [Transifex Page](https://app.transifex.com/dolphinemu/dolphin-emu/dashboard/) | [Analytics](https://mon.dolphin-emu.org/)
 
 Dolphin is an emulator for running GameCube and Wii games on Windows,
