@@ -176,7 +176,14 @@ void Nunchuk::DoState(PointerWrap& p)
 
 void Nunchuk::LoadDefaults()
 {
-#ifndef ANDROID
+#ifdef ANDROID
+  m_stick->SetControlExpression(0, "`Axis 1-`"); // Up
+  m_stick->SetControlExpression(1, "`Axis 1+`"); // Down
+  m_stick->SetControlExpression(2, "`Axis 0-`"); // Left
+  m_stick->SetControlExpression(3, "`Axis 0+`"); // Right
+  m_buttons->SetControlExpression(0, "`Button L1`"); // C
+  m_buttons->SetControlExpression(1, "`Button R1`"); // Z
+#else
   // Stick
   m_stick->SetControlExpression(0, "W");  // up
   m_stick->SetControlExpression(1, "S");  // down
