@@ -179,6 +179,7 @@ public:
   static_assert(sizeof(CalibrationData) == 16, "Wrong size");
 
   Classic();
+  void LoadDefaults() override;
 
   void BuildDesiredExtensionState(DesiredExtensionState* target_state) override;
   void Update(const DesiredExtensionState& target_state) override;
