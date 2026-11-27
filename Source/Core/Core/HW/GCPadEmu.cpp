@@ -192,10 +192,41 @@ void GCPad::LoadDefaults(const ControllerInterface& ciface)
   EmulatedController::LoadDefaults(ciface);
 
 #ifdef ANDROID
-  // Rumble
-  m_rumble->SetControlExpression(0, "`Android/0/Device Sensors:Motor 0`");
+  // Map the standard Android gamepad layout to GameCube controls.
+  // Face-button key names correspond to their physical positions on Android.
+  m_buttons->SetControlExpression(0, "`Button B`");  // GameCube A
+  m_buttons->SetControlExpression(1, "`Button A`");  // GameCube B
+  m_buttons->SetControlExpression(2, "`Button Y`");  // GameCube X
+  m_buttons->SetControlExpression(3, "`Button X`");  // GameCube Y
+  m_buttons->SetControlExpression(4, "`Button R1`"); // GameCube Z
+  m_buttons->SetControlExpression(5, "`Start`");
 
-  // Triforce Coin
+  // Main stick: Android AXIS_X / AXIS_Y.
+  m_main_stick->SetControlExpression(0, "`Axis 1-`"); // Up
+  m_main_stick->SetControlExpression(1, "`Axis 1+`"); // Down
+  m_main_stick->SetControlExpression(2, "`Axis 0-`"); // Left
+  m_main_stick->SetControlExpression(3, "`Axis 0+`"); // Right
+
+  // C-stick: Android AXIS_RZ / AXIS_Z.
+  m_c_stick->SetControlExpression(0, "`Axis 14-`"); // Up
+  m_c_stick->SetControlExpression(1, "`Axis 14+`"); // Down
+  m_c_stick->SetControlExpression(2, "`Axis 11-`"); // Left
+  m_c_stick->SetControlExpression(3, "`Axis 11+`"); // Right
+
+  // Triggers: digital fallbacks plus Android analog trigger axes.
+  m_triggers->SetControlExpression(0, "`Button L2`"); // L digital
+  m_triggers->SetControlExpression(1, "`Button R2`"); // R digital
+  m_triggers->SetControlExpression(2, "`Axis 17+`");  // L analog
+  m_triggers->SetControlExpression(3, "`Axis 18+`");  // R analog
+
+  // D-Pad.
+  m_dpad->SetControlExpression(0, "`Up`");
+  m_dpad->SetControlExpression(1, "`Down`");
+  m_dpad->SetControlExpression(2, "`Left`");
+  m_dpad->SetControlExpression(3, "`Right`");
+
+  // Keep Android rumble and Triforce sensor support.
+  m_rumble->SetControlExpression(0, "`Android/0/Device Sensors:Motor 0`");
   m_triforce->SetControlExpression(2, "pulse(`Android/0/Device Sensors:Accel Down` > 15, 0.1)");
 #else
   // Buttons: A, B, X, Y, Z
