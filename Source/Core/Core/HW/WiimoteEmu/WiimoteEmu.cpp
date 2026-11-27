@@ -685,9 +685,24 @@ void Wiimote::LoadDefaults(const ControllerInterface& ciface)
   EmulatedController::LoadDefaults(ciface);
 
 #ifdef ANDROID
+  // Map a standard Android gamepad to Wii Remote buttons.
+  m_buttons->SetControlExpression(0, "`Button B`");  // A
+  m_buttons->SetControlExpression(1, "`Button L2`"); // B / trigger
+  m_buttons->SetControlExpression(2, "`Button X`");  // 1
+  m_buttons->SetControlExpression(3, "`Button A`");  // 2
+  m_buttons->SetControlExpression(4, "`Select`");   // Minus
+  m_buttons->SetControlExpression(5, "`Start`");    // Plus
+  m_buttons->SetControlExpression(6, "`Mode`");     // Home
+
+  m_dpad->SetControlExpression(0, "`Up`");
+  m_dpad->SetControlExpression(1, "`Down`");
+  m_dpad->SetControlExpression(2, "`Left`");
+  m_dpad->SetControlExpression(3, "`Right`");
+
   // Rumble
   m_rumble->SetControlExpression(0, "`Android/0/Device Sensors:Motor 0`");
 
+  // Keep the existing phone motion-sensor bindings.
   // Motion Source
   m_imu_accelerometer->SetControlExpression(0, "`Android/0/Device Sensors:Accel Up`");
   m_imu_accelerometer->SetControlExpression(1, "`Android/0/Device Sensors:Accel Down`");
@@ -789,6 +804,8 @@ void Wiimote::LoadDefaults(const ControllerInterface& ciface)
   constexpr ExtensionNumber DEFAULT_EXT = ExtensionNumber::NUNCHUK;
   m_attachments->SetSelectedAttachment(DEFAULT_EXT);
   m_attachments->GetAttachmentList()[DEFAULT_EXT]->LoadDefaults();
+  // Prepare Classic Controller defaults as well, so it is ready when selected.
+  m_attachments->GetAttachmentList()[ExtensionNumber::CLASSIC]->LoadDefaults();
 }
 
 Extension* Wiimote::GetNoneExtension() const
