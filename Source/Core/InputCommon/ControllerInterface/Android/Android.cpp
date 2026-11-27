@@ -662,9 +662,13 @@ public:
 
   int GetSortPriority() const override
   {
-    // If m_controller_number is non-zero, Android considers this to be a gamepad
-    if (m_controller_number != 0)
+    // Prefer physical gamepads/joysticks as the default input device, even when
+    // Android has not assigned them a non-zero controller number.
+    if (m_controller_number != 0 ||
+        (m_source & (AINPUT_SOURCE_GAMEPAD | AINPUT_SOURCE_JOYSTICK)) != 0)
+    {
       return 0;
+    }
 
     if ((m_source & AINPUT_SOURCE_KEYBOARD) != 0)
       return -1;
