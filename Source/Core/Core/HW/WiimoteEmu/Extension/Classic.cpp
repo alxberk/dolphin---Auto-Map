@@ -82,6 +82,44 @@ Classic::Classic() : Extension1stParty("Classic", _trans("Classic Controller"))
   }
 }
 
+void Classic::LoadDefaults()
+{
+#ifdef ANDROID
+  // Face buttons use Android's standard physical-position naming.
+  m_buttons->SetControlExpression(0, "`Button B`"); // A
+  m_buttons->SetControlExpression(1, "`Button A`"); // B
+  m_buttons->SetControlExpression(2, "`Button Y`"); // X
+  m_buttons->SetControlExpression(3, "`Button X`"); // Y
+  m_buttons->SetControlExpression(4, "`Button L1`"); // ZL
+  m_buttons->SetControlExpression(5, "`Button R1`"); // ZR
+  m_buttons->SetControlExpression(6, "`Select`"); // Minus
+  m_buttons->SetControlExpression(7, "`Start`"); // Plus
+  m_buttons->SetControlExpression(8, "`Mode`"); // Home
+
+  // Left and right analog sticks.
+  m_left_stick->SetControlExpression(0, "`Axis 1-`");
+  m_left_stick->SetControlExpression(1, "`Axis 1+`");
+  m_left_stick->SetControlExpression(2, "`Axis 0-`");
+  m_left_stick->SetControlExpression(3, "`Axis 0+`");
+  m_right_stick->SetControlExpression(0, "`Axis 14-`");
+  m_right_stick->SetControlExpression(1, "`Axis 14+`");
+  m_right_stick->SetControlExpression(2, "`Axis 11-`");
+  m_right_stick->SetControlExpression(3, "`Axis 11+`");
+
+  // Triggers: shoulder buttons are digital fallbacks; standard trigger axes
+  // provide analog travel when the Android controller reports them.
+  m_triggers->SetControlExpression(0, "`Button L2`");
+  m_triggers->SetControlExpression(1, "`Button R2`");
+  m_triggers->SetControlExpression(2, "`Axis 17+`");
+  m_triggers->SetControlExpression(3, "`Axis 18+`");
+
+  m_dpad->SetControlExpression(0, "`Up`");
+  m_dpad->SetControlExpression(1, "`Down`");
+  m_dpad->SetControlExpression(2, "`Left`");
+  m_dpad->SetControlExpression(3, "`Right`");
+#endif
+}
+
 void Classic::BuildDesiredExtensionState(DesiredExtensionState* target_state)
 {
   using ControllerEmu::MapFloat;
